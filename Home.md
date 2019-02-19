@@ -35,3 +35,81 @@ Once the user is logged in, it can rate a branch by just clicking the Rate butto
 the user has not logged in, the rate button should be disabled, and the Login/Register options should be
 visible at the top. If the user has already login, the logout option should be visible.
 
+In the index.html page, you can find all necesary reference to navigate in the project:
+
+>     <script type="text/javascript" src="scripts/assets/jquery.min.js"></script>
+>     <script type="text/javascript" src="scripts/assets/bootstrap.bundle.min.js"></script>
+>     <script type="text/javascript" src="scripts/assets/jquery.steps.js"></script>
+>     <script type="text/javascript" src="scripts/assets/jquery-ui.min.js"></script>
+>     <script type="text/javascript" src="scripts/assets/jquery-validate.min.js"></script>
+>     <!--Angular Scripts-->
+>     <script type="text/javascript" src="scripts/lib/angular.min.js"></script>
+>     <script type="text/javascript" src="scripts/lib/angular-route.min.js"></script>
+>     <script type="text/javascript" src="scripts/lib/angular-ui-routing.js"></script>
+>     <script type="text/javascript" src="scripts/lib/angular-sanitize.min.js"></script>
+>     <script type="text/javascript" src="scripts/lib/ngStorage.min.js"></script>
+>     <script type="text/javascript" src="scripts/lib/dirPagination.js"></script>
+>     <!-- Load app main script -->
+>     <script type="text/javascript" src="scripts/app/app.js?v=1.0.0.0"></script>
+>     <!--Services-->
+>     <script type="text/javascript" src="scripts/app/services/authInterceptorService.js?v=1.0.0.0"></script>
+>     <script type="text/javascript" src="scripts/app/services/authService.js?v=1.0.0.0"></script>
+>     <script type="text/javascript" src="scripts/app/services/appServices.js?v=1.0.0.0"></script>
+>     <!-- Call Controller -->
+>     <script type="text/javascript" src="scripts/app/controllers/HomeController.js?v=1.0.0.0"></script>
+>     <script type="text/javascript" src="scripts/app/controllers/MenuController.js?v=1.0.0.0"></script>
+>     <!--Custom Components-->
+>     <script type="text/javascript" src="scripts/app/Components/cGridColumns/c-grid-column.js?v=1.0.0.0"></script>
+>     <script type="text/javascript" src="scripts/app/Components/cLogin/c-login.js?v=1.0.0.0"></script>
+>     <script type="text/javascript" src="scripts/app/Components/cRegister/c-register.js?v=1.0.0.0"></script>
+>     <script type="text/javascript" src="scripts/app/Components/cBank/c-bank.js?v=1.0.0.0"></script>
+>     <script type="text/javascript" src="scripts/app/Components/cBranch/c-branch.js?v=1.0.0.0"></script>
+>     <script type="text/javascript" src="scripts/app/Components/cRating/c-rating.js?v=1.0.0.0"></script>
+>     <!--Custom Directives-->
+>     <script type="text/javascript" src="scripts/app/directives/cdContainer/cd-container.js?v=1.0.0.0"></script>
+>     <script type="text/javascript" src="scripts/app/directives/cdRating/cdRating.js?v=1.0.0.0"></script>
+
+Routing Logic: The routing logic contains how the user will navigate through the web application.
+
+> angular
+>     .module('app')
+>     .config(function ($stateProvider, $routeProvider) {
+
+>         $stateProvider
+>             .state('in', {
+>                 url: '',
+>                 abstract: true,
+>                 views: {
+>                     'header': {
+>                         templateUrl: 'include/header.html', controller: 'MenuController'
+>                     },
+>                     'content': {
+>                         template: '<div ui-view></div>'
+>                     },
+>                     'footer': {
+>                         templateUrl: 'include/footer.html', controller: 'MenuController'
+>                     }
+>                 }                
+>             })
+
+>             .state('in.home', {
+>                 url: '/', templateUrl: 'views/home.html', controller: 'HomeController'
+>             })
+
+>         $routeProvider.otherwise(function ($injector) {
+>             var $state = $injector.get("$state");
+>             $state.go('in.home');
+>         });
+>     });
+
+in the startup class is the logic for login and authentication purpose. this class calls the OwinAuthorizationServerProvider for login access and inside the userscontroller.cls the GetUserData method returns the user information associated to the logged user to the web application. This information is stored in the angularjs services AuthService developed for this manage security logic in the client side.
+
+* Startup.cls
+* OwinAuthorizationServerProvider.cls
+
+In the scripts folder locate the following directories to see the components, controllers, etc:
+* app
+* Components
+* Controllers
+* Directives
+* Services
